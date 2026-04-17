@@ -1,7 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Image, Alert } from 'react-native';
-import { Card, Text, IconButton } from 'react-native-paper';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, StyleSheet, Image, Alert, TouchableOpacity, Text } from 'react-native';
 import { appColors } from '../themes/theme';
 
 const ProductCard = ({ product, onEdit, onDelete }) => {
@@ -21,85 +19,71 @@ const ProductCard = ({ product, onEdit, onDelete }) => {
   };
 
   return (
-    <LinearGradient
-      colors={['rgba(255, 255, 255, 0.95)', 'rgba(255, 255, 255, 0.9)']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.gradient}
-    >
-      <Card style={styles.card}>
-        <Card.Content>
-          <View style={styles.container}>
-            {product.photo && (
-              <View style={styles.imageWrapper}>
-                <Image
-                  source={{ uri: product.photo }}
-                  style={styles.image}
-                  resizeMode="cover"
-                />
-                <View style={styles.imageBorder} />
-              </View>
-            )}
-            <View style={styles.info}>
-              <Text style={styles.name} numberOfLines={1}>
-                {product.name}
-              </Text>
-              <View style={styles.priceContainer}>
-                <Text style={styles.priceLabel}>Price</Text>
-                <Text style={styles.price}>
-                  ${parseFloat(product.price).toFixed(2)}
-                </Text>
-              </View>
-              <Text style={styles.id}>ID: {product.id.slice(-6)}</Text>
-            </View>
-            <View style={styles.actions}>
-              <IconButton
-                icon="pencil"
-                size={22}
-                iconColor="#6366F1"
-                style={styles.actionButton}
-                onPress={() => onEdit(product)}
-              />
-              <IconButton
-                icon="delete"
-                size={22}
-                iconColor="#EF4444"
-                style={styles.actionButton}
-                onPress={handleDelete}
-              />
-            </View>
+    <View style={styles.card}>
+      <View style={styles.container}>
+        {product.photo && (
+          <View style={styles.imageWrapper}>
+            <Image
+              source={{ uri: product.photo }}
+              style={styles.image}
+              resizeMode="cover"
+            />
+            <View style={styles.imageBorder} />
           </View>
-        </Card.Content>
-      </Card>
-    </LinearGradient>
+        )}
+        <View style={styles.info}>
+          <Text style={styles.name} numberOfLines={1}>
+            {product.name}
+          </Text>
+          <View style={styles.priceContainer}>
+            <Text style={styles.priceLabel}>Price</Text>
+            <Text style={styles.price}>
+              ${parseFloat(product.price).toFixed(2)}
+            </Text>
+          </View>
+          <Text style={styles.id}>ID: {product.id.slice(-6)}</Text>
+        </View>
+        <View style={styles.actions}>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() => onEdit(product)}
+          >
+            <Text style={styles.editIcon}>✏️</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={handleDelete}
+          >
+            <Text style={styles.deleteIcon}>🗑️</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  gradient: {
+  card: {
     marginBottom: 12,
     borderRadius: 14,
+    backgroundColor: '#FFFFFF',
     overflow: 'hidden',
-  },
-  card: {
-    backgroundColor: 'transparent',
-    elevation: 0,
-    paddingHorizontal: 0,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
+    padding: 12,
     gap: 12,
   },
   imageWrapper: {
     position: 'relative',
     borderRadius: 12,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
   },
   image: {
     width: 90,
@@ -155,10 +139,16 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: -8,
+    gap: 8,
   },
   actionButton: {
-    margin: 0,
+    padding: 8,
+  },
+  editIcon: {
+    fontSize: 20,
+  },
+  deleteIcon: {
+    fontSize: 20,
   },
 });
 

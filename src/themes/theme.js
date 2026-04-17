@@ -1,9 +1,5 @@
-import { MD3LightTheme } from 'react-native-paper';
-
 export const theme = {
-  ...MD3LightTheme,
   colors: {
-    ...MD3LightTheme.colors,
     primary: '#6366F1',
     primaryContainer: '#E0E7FF',
     secondary: '#7C3AED',
@@ -29,15 +25,20 @@ export const theme = {
 };
 
 export const appColors = {
-  primary: '#6366F1',
-  secondary: '#7C3AED',
-  tertiary: '#EC4899',
-  success: '#10B981',
-  error: '#EF4444',
-  warning: '#F59E0B',
-  background: '#FAFAFA',
-  surface: '#FFFFFF',
-  text: '#1F2937',
-  textLight: '#6B7280',
-  border: '#E5E7EB',
+  primary: '#0A0A0A',
+  secondary: '#D4AF37',
+  tertiary: '#1A1A1A',
+  success: '#059669',
+  error: '#DC2626',
+  warning: '#D97706',
+  background: '#0F0F0F',
+  surface: '#1A1A1A',
+  surfaceLight: '#252525',
+  text: '#FFFFFF',
+  textSecondary: '#A0A0A0',
+  textMuted: '#6B7280',
+  border: '#2A2A2A',
+  accent: '#F59E0B',
+  gold: '#D4AF37',
+  platinum: '#E5E4E2',
 };
