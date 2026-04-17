@@ -1,33 +1,162 @@
-# Welcome to your Expo app 👋
+# 📱 Product Upload App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern, production-ready React Native mobile application for uploading and managing up to 5 products with photos, names, and prices.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- ✅ **Product Management**: Add, edit, and delete products (max 5)
+- ✅ **Photo Upload**: Select product images from device gallery
+- ✅ **Redux State Management**: Centralized, predictable state management
+- ✅ **Local Storage**: Persist products using AsyncStorage
+- ✅ **Limit Notifications**: Alert when reaching product limit
+- ✅ **Modern UI**: Material Design with React Native Paper
+- ✅ **Responsive Design**: Works on all screen sizes
+- ✅ **Form Validation**: Robust input validation
+- ✅ **Smooth Navigation**: Stack-based navigation
+- ✅ **Offline First**: Works without internet connection
 
-   ```bash
-   npm install
-   ```
+## 🚀 Quick Start
 
-2. Start the app
+### Prerequisites
+- Node.js (v16+)
+- npm or yarn
+- Expo CLI (optional): `npm install -g expo-cli`
 
-   ```bash
-   npx expo start
-   ```
+### Setup
+```bash
+# Dependencies are already installed, but if needed:
+npm install
 
-In the output, you'll find options to open the app in a
+# Start development server
+npm start
+```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Run on Device
+- **Physical Device**: Scan QR code with Expo Go app
+- **iOS Simulator**: Press `i` in terminal
+- **Android Emulator**: Press `a` in terminal
+- **Web Browser**: Press `w` in terminal
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📖 Documentation
 
-## Get a fresh project
+- **[SETUP.md](./SETUP.md)** - Detailed setup and development guide
+- **[DOCUMENTATION.md](./DOCUMENTATION.md)** - Full feature documentation
 
-When you're ready, run:
+## 🏗️ Project Structure
+
+```
+src/
+├── redux/              # State management
+├── screens/            # Screen components
+├── components/         # Reusable components
+├── navigation/         # Navigation setup
+├── themes/             # Design system
+├── constants/          # App constants
+├── utils/              # Utility functions
+└── hooks/              # Custom hooks
+```
+
+## 🎨 Design System
+
+- **Primary Color**: Indigo (#6366F1)
+- **Secondary Color**: Violet (#7C3AED)
+- **UI Framework**: React Native Paper
+- **Responsive**: Flexbox-based adaptive layouts
+
+## 🧠 State Management
+
+Redux with Redux Toolkit for:
+- Product CRUD operations
+- Limit tracking
+- Error handling
+- Loading states
+
+## 💾 Data Persistence
+
+- AsyncStorage for local persistence
+- Automatic save on each action
+- Load on app startup
+- Survives app restarts
+
+## 🎯 How to Use
+
+### Add Product
+1. Tap **+** button
+2. Select photo
+3. Enter name & price
+4. Tap "Add Product"
+
+### Edit Product
+1. Tap **pencil** icon
+2. Modify details
+3. Tap "Update Product"
+
+### Delete Product
+1. Tap **delete** icon or edit and tap "Delete Product"
+
+## 📱 Supported Platforms
+
+- ✅ iOS (iPhone, iPad)
+- ✅ Android (Phone, Tablet)
+- ✅ Web (Browser)
+
+## 🔧 Tech Stack
+
+- **React Native** - Mobile framework
+- **Expo** - Development platform
+- **Redux Toolkit** - State management
+- **React Navigation** - Navigation
+- **React Native Paper** - UI components
+- **AsyncStorage** - Local persistence
+- **Image Picker** - Photo selection
+
+## 📝 Available Scripts
+
+```bash
+npm start              # Start dev server
+npm run android        # Build for Android
+npm run ios            # Build for iOS
+npm run web            # Build for web
+npm run lint           # Run linter
+```
+
+## 🐛 Troubleshooting
+
+**App won't start?**
+```bash
+npm start --clear
+```
+
+**Permissions issues?**
+- Grant camera/photo permissions in device settings
+- Restart app
+
+**Data not persisting?**
+- Check device storage space
+- Clear cache and restart
+
+## 📄 License
+
+MIT License - Feel free to use this project as a template
+
+## 👨‍💻 Creating Your Own
+
+This app is built with production-ready code. Feel free to:
+- Customize colors and branding
+- Add more features
+- Extend the Redux store
+- Add backend integration
+
+## 📚 Learning Resources
+
+- [Expo Docs](https://docs.expo.dev)
+- [React Native Docs](https://reactnative.dev)
+- [Redux Docs](https://redux.js.org)
+- [React Navigation](https://reactnavigation.org)
+
+---
+
+**Happy coding! 🎉**
 
 ```bash
 npm run reset-project
